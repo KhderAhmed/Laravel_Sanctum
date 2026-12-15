@@ -4,13 +4,12 @@ namespace App\Notifications;
 
 use App\Models\Comment;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\BroadcastMessage;
+use Illuminate\Notifications\Notification;
 
-class NewCommentNotification extends Notification implements ShouldQueue, ShouldBroadcast
+class NewCommentNotification extends Notification implements ShouldBroadcast, ShouldQueue
 {
     use Queueable;
 
@@ -48,7 +47,6 @@ class NewCommentNotification extends Notification implements ShouldQueue, Should
     //         'message' => 'علق أحدهم على منشورك.',
     //     ];
     // }
-
 
     public function toBroadcast(object $notifiable): BroadcastMessage
     {

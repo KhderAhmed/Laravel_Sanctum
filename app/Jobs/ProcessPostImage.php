@@ -38,20 +38,21 @@ class ProcessPostImage implements ShouldQueue
         // 1. التأكد من وجود الصورة الأصلية
         if (! $disk->exists($this->imagePath)) {
             Log::warning("Post image not found for processing: {$this->imagePath}");
+
             return;
         }
 
         // 2. قراءة الصورة كمحتوى Binary
         $imageContent = $disk->get($this->imagePath);
 
-        $manager = new ImageManager(new Driver());
+        $manager = new ImageManager(new Driver);
         $image = $manager->read($imageContent);
 
         // 3. تصغير الصورة إلى عرض 300px كحد أقصى (بدون تكبير الصور الصغيرة)
         $image->scaleDown(width: 300);
 
         // 4. اسم الملف بامتداد jpg لأن الترميز JPEG
-        $thumbnailPath = 'thumbnails/' . pathinfo($this->imagePath, PATHINFO_FILENAME) . '.jpg';
+        $thumbnailPath = 'thumbnails/'.pathinfo($this->imagePath, PATHINFO_FILENAME).'.jpg';
 
         // 5. حفظ الصورة المصغرة (put ينشئ المجلد تلقائياً)
         $disk->put($thumbnailPath, (string) $image->toJpeg(80));

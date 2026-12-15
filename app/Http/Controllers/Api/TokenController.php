@@ -6,16 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Services\TokenService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Laravel\Sanctum\PersonalAccessToken;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
+use Laravel\Sanctum\PersonalAccessToken;
 
 #[Group('Tokens', 'Active devices and token refresh.')]
 class TokenController extends Controller
 {
-    public function __construct(private TokenService $tokens)
-    {
-    }
+    public function __construct(private TokenService $tokens) {}
 
     /** GET /tokens: active sessions/devices of the current user. */
     #[Endpoint('List active tokens', 'Shows the access and refresh tokens of the user, one pair per device.')]

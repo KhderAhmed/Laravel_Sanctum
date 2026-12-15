@@ -18,9 +18,7 @@ class GenerateThumbnail implements ShouldQueue
     // If the post is hard-deleted before the job runs, drop the job silently
     public bool $deleteWhenMissingModels = true;
 
-    public function __construct(public Post $post)
-    {
-    }
+    public function __construct(public Post $post) {}
 
     public function handle(): void
     {

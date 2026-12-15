@@ -12,17 +12,15 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Laravel\Sanctum\PersonalAccessToken;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Unauthenticated;
+use Laravel\Sanctum\PersonalAccessToken;
 
 #[Group('Authentication', 'Register, log in and manage the current session.')]
 class AuthController extends Controller
 {
-    public function __construct(private TokenService $tokens)
-    {
-    }
+    public function __construct(private TokenService $tokens) {}
 
     #[Endpoint('Register', 'Creates an account, sends a verification email and returns an access and refresh token pair. The role is always user.')]
     #[Unauthenticated]

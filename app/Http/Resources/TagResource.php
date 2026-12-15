@@ -14,13 +14,13 @@ class TagResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-     return [
+        return [
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
             // إظهار عدد المنشورات المرتبطة بالتاغ فقط إذا تم تحميل الـ count مسبقاً
             'posts_count' => $this->whenCounted('posts'),
-          'created_at' => $this->created_at?->toIso8601String(),
+            'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Events;
 
 use App\Models\Comment;
@@ -21,7 +22,7 @@ class CommentAddedEvent implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
-            new Channel('post.' . $this->comment->post_id),
+            new Channel('post.'.$this->comment->post_id),
         ];
     }
 }

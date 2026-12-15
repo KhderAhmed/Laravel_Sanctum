@@ -12,9 +12,13 @@ class LikeToggledEvent implements ShouldBroadcast
     use Dispatchable, SerializesModels;
 
     public $likeableId;
+
     public $likeableType;
+
     public $likesCount;
+
     public $liked;
+
     public $userId;
 
     public function __construct($likeable, int $likesCount, bool $liked, int $userId)
@@ -29,9 +33,9 @@ class LikeToggledEvent implements ShouldBroadcast
     public function broadcastOn(): array
     {
         // البث على قناة خاصة بالمنشور أو العنصر
-        $channelName = $this->likeableType === 'post' 
-            ? 'post.' . $this->likeableId 
-            : 'post.comment.' . $this->likeableId;
+        $channelName = $this->likeableType === 'post'
+            ? 'post.'.$this->likeableId
+            : 'post.comment.'.$this->likeableId;
 
         return [
             new Channel($channelName),

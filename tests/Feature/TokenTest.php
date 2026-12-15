@@ -98,39 +98,42 @@ class TokenTest extends TestCase
 
         $this->assertSame(0, $user->tokens()->count());
     }
+
+
+
     public function test_refresh_rotates_token_when_device_name_contains_refresh(): void
-{
-    $user = User::factory()->create();
-    $device = 'phone:refresh';
+    {
+        $user = User::factory()->create();
+        $device = 'phone:refresh';
 
-    $loginResponse = $this->postJson('/api/v1/login', [
-        'email' => $user->email,
-        'password' => 'password',
-        'device_name' => $device,
-    ])->assertOk();
+        $loginResponse = $this->postJson('/api/v1/login', [
+            'email' => $user->email,
+            'password' => 'password',
+            'device_name' => $device,
+        ])->assertOk();
 
-    $oldRefresh = $loginResponse->json('data.refresh_token');
-    $oldAccess = $loginResponse->json('data.token');
+        $oldRefresh = $loginResponse->json('data.refresh_token');
+        $oldAccess = $loginResponse->json('data.token');
 
-    $oldRefreshId = $user->tokens()
-        ->where('name', $device.':refresh')
-        ->firstOrFail()
-        ->id;
+        $oldRefreshId = $user->tokens()
+            ->where('name', $device.':refresh')
+            ->firstOrFail()
+            ->id;
 
-    $refreshResponse = $this->withToken($oldRefresh)
-        ->postJson('/api/v1/token/refresh');
+        $refreshResponse = $this->withToken($oldRefresh)
+            ->postJson('/api/v1/token/refresh');
 
-    $refreshResponse->assertOk();
+        $refreshResponse->assertOk();
 
-    // الرمز القديم يجب أن يُحذف
-    $this->assertDatabaseMissing('personal_access_tokens', [
-        'id' => $oldRefreshId,
-    ]);
+        // الرمز القديم يجب أن يُحذف
+        $this->assertDatabaseMissing('personal_access_tokens', [
+            'id' => $oldRefreshId,
+        ]);
 
-    // الرمز الجديد يجب أن يعمل
-    $newAccess = $refreshResponse->json('data.token');
-    $this->withToken($newAccess)
-        ->getJson('/api/v1/me')
-        ->assertOk();
-}
+        // الرمز الجديد يجب أن يعمل
+        $newAccess = $refreshResponse->json('data.token');
+        $this->withToken($newAccess)
+            ->getJson('/api/v1/me')
+            ->assertOk();
+    }
 }

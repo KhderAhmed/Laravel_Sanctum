@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Symfony\Component\HttpFoundation\BinaryFileResponse;
-use ZipArchive;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use ZipArchive;
 
 #[Group('Downloads', 'File downloads.')]
 class ZipController extends Controller

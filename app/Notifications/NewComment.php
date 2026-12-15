@@ -14,9 +14,7 @@ class NewComment extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(public Comment $comment)
-    {
-    }
+    public function __construct(public Comment $comment) {}
 
     public function via(object $notifiable): array
     {
