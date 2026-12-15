@@ -34,9 +34,14 @@ class TokenService
         ];
     }
 
-    /** "phone:refresh" and "phone" both belong to the device "phone". */
+    /**
+     * "phone:refresh" and "phone" both belong to the device "phone".
+     * Strip the ":refresh" suffix only (from the end), not from the first occurrence.
+     */
     public static function deviceName(string $tokenName): string
     {
-        return Str::before($tokenName, ':refresh');
+        return Str::endsWith($tokenName, ':refresh')
+            ? Str::beforeLast($tokenName, ':refresh')
+            : $tokenName;
     }
 }
