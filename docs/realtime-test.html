@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Realtime notifications test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: .75rem; font-weight: 600; }
+    input { width: 100%; padding: .4rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .5rem 1rem; }
+    pre { background: #111; color: #0f0; padding: 1rem; min-height: 8rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Realtime notifications test</h1>
+  <p>Open this file in a browser while <code>php artisan serve</code>, <code>php artisan reverb:start</code> and <code>php artisan queue:work</code> are running. Then comment on this user's post from Postman.</p>
+
+  <label>API base <input id="api" value="http://127.0.0.1:8000"></label>
+  <label>Access token (Bearer) <input id="token"></label>
+  <label>User id (post owner) <input id="uid"></label>
+  <label>REVERB_APP_KEY <input id="key"></label>
+  <label>Reverb host <input id="host" value="127.0.0.1"></label>
+  <label>Reverb port <input id="port" value="8080"></label>
+  <button id="go">Connect</button>
+
+  <h3>Log</h3>
+  <pre id="log"></pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/laravel-echo@1.16.1/dist/echo.iife.js"></script>
+  <script>
+    const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+    const val = (id) => document.getElementById(id).value.trim();
+
+    document.getElementById('go').onclick = () => {
+      window.Pusher = Pusher;
+      const echo = new Echo({
+        broadcaster: 'reverb',
+        key: val('key'),
+        wsHost: val('host'),
+        wsPort: Number(val('port')),
+        wssPort: Number(val('port')),
+        forceTLS: false,
+        enabledTransports: ['ws', 'wss'],
+        authEndpoint: val('api') + '/api/broadcasting/auth',
+        auth: { headers: { Authorization: 'Bearer ' + val('token'), Accept: 'application/json' } },
+      });
+
+      echo.connector.pusher.connection.bind('state_change', (s) => log('connection: ' + s.current));
+
+      echo.private('App.Models.User.' + val('uid'))
+        .notification((n) => log('NOTIFICATION: ' + JSON.stringify(n)));
+
+      log('subscribing to App.Models.User.' + val('uid') + ' ...');
+    };
+  </script>
+</body>
+</html>

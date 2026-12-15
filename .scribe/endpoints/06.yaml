@@ -1,0 +1,97 @@
+name: Likes
+description: 'Like or unlike a post.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/posts/{post_id}/like'
+    metadata:
+      custom: []
+      groupName: Likes
+      groupDescription: 'Like or unlike a post.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Like a post'
+      description: 'Idempotent: liking twice keeps a single like.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      post_id:
+        custom: []
+        name: post_id
+        description: 'The ID of the post.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      post_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 1|BJ4CQaJT6WjtkkXUNlirUq79j4t1YSMmQJ5maH6574896274'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/posts/{post_id}/like'
+    metadata:
+      custom: []
+      groupName: Likes
+      groupDescription: 'Like or unlike a post.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Remove the like'
+      description: 'Removes your like from the post.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      post_id:
+        custom: []
+        name: post_id
+        description: 'The ID of the post.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      post_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 1|BJ4CQaJT6WjtkkXUNlirUq79j4t1YSMmQJ5maH6574896274'
+    controller: null
+    method: null
+    route: null

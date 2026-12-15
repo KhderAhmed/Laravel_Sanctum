@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -35,10 +34,10 @@ class BrithdayWish extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                  ->subject("Happay Birthday")
-                    ->line($this->mailData["h1"])
-                    ->line($this->mailData["wish"])
-                    ->line('Thank you for using our application!');
+            ->subject('Happay Birthday')
+            ->line($this->mailData['h1'])
+            ->line($this->mailData['wish'])
+            ->line('Thank you for using our application!');
     }
 
     /**

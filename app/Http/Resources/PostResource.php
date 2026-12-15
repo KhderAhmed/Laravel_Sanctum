@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class PostResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        $disk = Storage::disk('public');
+
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'body' => $this->body,
+            'image_url' => $this->image_path ? $disk->url($this->image_path) : null,
+            'thumbnail_url' => $this->thumbnail_path ? $disk->url($this->thumbnail_path) : null,
+            'tags' => $this->whenLoaded('tags', fn () => $this->tags->pluck('name')->values()),
+            'likes_count' => $this->whenCounted('likes'),
+            'comments_count' => $this->whenCounted('comments'),
+            'liked_by_me' => (bool) $this->resource->getAttribute('liked_by_me'),
+            'author' => $this->whenLoaded('user', fn () => [
+                'id' => $this->user->id,
+                'name' => $this->user->name,
+            ]),
+            'created_at' => $this->created_at?->toISOString(),
+            'updated_at' => $this->updated_at?->toISOString(),
+        ];
+    }
+}
