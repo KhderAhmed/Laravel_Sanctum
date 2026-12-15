@@ -10,7 +10,6 @@ use Tests\TestCase;
 class TokenTest extends TestCase
 {
     use RefreshDatabase;
-
     private function login(User $user, string $device = 'phone'): array
     {
         return $this->postJson('/api/v1/login', [
