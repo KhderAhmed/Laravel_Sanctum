@@ -10,6 +10,7 @@ use Tests\TestCase;
 class TokenTest extends TestCase
 {
     use RefreshDatabase;
+
     private function login(User $user, string $device = 'phone'): array
     {
         return $this->postJson('/api/v1/login', [
@@ -27,6 +28,7 @@ class TokenTest extends TestCase
         $this->assertNotEmpty($data['refresh_token']);
         $this->assertSame(3600, $data['expires_in']);
     }
+
     public function test_user_can_list_active_tokens(): void
     {
         $user = User::factory()->create();
@@ -37,6 +39,7 @@ class TokenTest extends TestCase
             ->assertJsonCount(2, 'data')
             ->assertJsonStructure(['data' => [['id', 'name', 'type', 'abilities', 'expires_at', 'is_current']]]);
     }
+
     public function test_user_can_revoke_another_device(): void
     {
         $user = User::factory()->create();
@@ -48,6 +51,7 @@ class TokenTest extends TestCase
 
         $this->assertDatabaseMissing('personal_access_tokens', ['id' => $laptopId]);
     }
+
     public function test_cannot_revoke_another_users_token(): void
     {
         $user = User::factory()->create();
@@ -56,6 +60,7 @@ class TokenTest extends TestCase
 
         $this->withToken($data['token'])->deleteJson("/api/v1/tokens/{$strangerToken->id}")->assertNotFound();
     }
+
     public function test_refresh_token_rotates_the_pair(): void
     {
         $user = User::factory()->create();
@@ -69,18 +74,21 @@ class TokenTest extends TestCase
         $this->assertNull(PersonalAccessToken::findToken($data['token']));
         $this->assertSame(2, $user->tokens()->count());
     }
+
     public function test_access_token_cannot_be_used_to_refresh(): void
     {
         $data = $this->login(User::factory()->create());
 
         $this->withToken($data['token'])->postJson('/api/v1/token/refresh')->assertForbidden();
     }
+
     public function test_refresh_token_cannot_access_posts(): void
     {
         $data = $this->login(User::factory()->create());
 
         $this->withToken($data['refresh_token'])->getJson('/api/v1/posts')->assertForbidden();
     }
+
     public function test_logout_revokes_both_tokens_of_the_device(): void
     {
         $user = User::factory()->create();
@@ -90,6 +98,7 @@ class TokenTest extends TestCase
 
         $this->assertSame(0, $user->tokens()->count());
     }
+
     public function test_refresh_rotates_token_when_device_name_contains_refresh(): void
     {
         $user = User::factory()->create();
