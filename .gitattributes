@@ -10,3 +10,6 @@
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
 *.blade.php linguist-vendored
+resources/views/scribe/** linguist-generated
+public/vendor/scribe/** linguist-vendored
+resources/views/welcome.blade.php linguist-vendored
