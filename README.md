@@ -1,8 +1,20 @@
 # Laravel Sanctum API
 
-![Tests](https://github.com/KhderAhmed/laravel-sanctum-api/actions/workflows/tests.yml/badge.svg)
+[![Tests](https://github.com/KhderAhmed/laravel_sunctum/actions/workflows/tests.yml/badge.svg)](https://github.com/KhderAhmed/laravel_sunctum/actions/workflows/tests.yml)
 
-A token-based REST API built with **Laravel 12** and **Laravel Sanctum**: authentication, roles, posts with comments / likes / tags / images, real-time notifications, caching and a full test suite.
+A token-based REST API built with **Laravel** and **Laravel Sanctum**: authentication, roles, posts with comments / likes / tags / images, real-time notifications, caching and a full test suite.
+
+## Table of Contents
+
+- [Features](#features)
+- [Quick start (without Docker)](#quick-start-without-docker)
+- [Quick start (Docker)](#quick-start-docker)
+- [Try it](#try-it)
+- [Endpoints](#endpoints-apiv1)
+- [Real-time notifications](#real-time-notifications-reverb)
+- [API documentation](#api-documentation)
+- [Optional features](#optional-features)
+- [Tests and CI](#tests-and-ci)
 
 ## Features
 
@@ -34,16 +46,18 @@ php artisan serve
 
 Demo accounts (password `password`): `admin@example.com`, `editor@example.com`, `test@example.com`.
 
+> These accounts are for local development only.
+
 Recommended `.env` for local development:
 
-```
+```dotenv
 APP_URL=http://127.0.0.1:8000
 MAIL_MAILER=log
 QUEUE_CONNECTION=sync
 CACHE_STORE=database
 ```
 
-Add to `phpunit.xml` so tests never talk to a real WebSocket server:
+Add this to `phpunit.xml` so tests never talk to a real WebSocket server:
 
 ```xml
 <env name="BROADCAST_CONNECTION" value="null"/>
@@ -62,6 +76,23 @@ docker compose exec app php artisan storage:link
 
 API: <http://localhost:8000/api/v1> (stop `php artisan serve` first, same port).
 The `queue` service runs jobs automatically. Real-time server: `docker compose --profile realtime up -d reverb`.
+
+## Try it
+
+Log in and use the returned token:
+
+```bash
+# 1. Login (returns an access token and a refresh token)
+curl -X POST http://127.0.0.1:8000/api/v1/login \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"password","device_name":"curl"}'
+
+# 2. Call a protected endpoint
+curl http://127.0.0.1:8000/api/v1/posts \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer <access-token>"
+```
 
 ## Endpoints (`/api/v1`)
 
@@ -139,10 +170,21 @@ Open <http://127.0.0.1:8000/docs>. Scribe also writes a Postman collection and a
 
 For Redis caching: `composer require predis/predis` (or enable the `phpredis` extension) and set `CACHE_STORE=redis`.
 
-## Tests
+## Tests and CI
 
 ```bash
 php artisan test
+```
+
+GitHub Actions runs on every push and pull request, on PHP 8.2 and 8.3:
+
+1. Code style check with **Laravel Pint** (`./vendor/bin/pint --test`)
+2. The full PHPUnit suite (`php artisan test`)
+
+Run Pint locally before committing:
+
+```bash
+./vendor/bin/pint
 ```
 
 Import `postman/sanctum-api.postman_collection.json` into Postman and run the collection for an end-to-end check (needs `php artisan db:seed` for the admin folder).
